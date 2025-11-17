@@ -6,26 +6,19 @@ import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.RequestPayload;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 
+import utb.fai.soapservice.Model.AuthorPersistent;
+import utb.fai.soapservice.Model.BookPersistent;
+
 import com.example.book_web_service.Author;
 import com.example.book_web_service.Book;
+
 import com.example.book_web_service.GetBookRequest;
 import com.example.book_web_service.GetBookResponse;
 
 // nutne nejdrive nadefinovat CreateBookRequest a Reponse v books.xsd aby se tridy vygenerovali a import byl funkci
-import com.example.book_web_service.CreateBookRequest;
-import com.example.book_web_service.CreateBookResponse;
+//import com.example.book_web_service.CreateBookRequest;
+//import com.example.book_web_service.CreateBookResponse;
 
-import utb.fai.soapservice.Model.AuthorPersistent;
-import utb.fai.soapservice.Model.BookPersistent;
-
-import com.example.book_web_service.DeleteBookRequest;
-import com.example.book_web_service.DeleteBookResponse;
-import com.example.book_web_service.GetAuthorRequest;
-import com.example.book_web_service.GetAuthorResponse;
-import com.example.book_web_service.CreateAuthorRequest;
-import com.example.book_web_service.CreateAuthorResponse;
-import com.example.book_web_service.DeleteAuthorRequest;
-import com.example.book_web_service.DeleteAuthorResponse;
 
 @Endpoint
 public class LibraryEndpoint {
