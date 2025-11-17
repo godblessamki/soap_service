@@ -24,18 +24,18 @@ public class WebServiceConfig extends WsConfigurerAdapter {
 		return new ServletRegistrationBean<>(servlet, "/ws/*");
 	}
 
-	@Bean(name = "countries")
-	public DefaultWsdl11Definition defaultWsdl11Definition(XsdSchema countriesSchema) {
+	@Bean(name = "books")
+	public DefaultWsdl11Definition defaultWsdl11Definition(XsdSchema booksSchema) {
 		DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
 		wsdl11Definition.setPortTypeName("BooksPort");
 		wsdl11Definition.setLocationUri("/ws");
 		wsdl11Definition.setTargetNamespace("http://example.com/book-web-service");
-		wsdl11Definition.setSchema(countriesSchema);
+		wsdl11Definition.setSchema(booksSchema);
 		return wsdl11Definition;
 	}
 
-	@Bean
-	public XsdSchema countriesSchema() {
-		return new SimpleXsdSchema(new ClassPathResource("books.xsd"));
-	}
+    @Bean
+    public XsdSchema booksSchema() {
+        return new SimpleXsdSchema(new ClassPathResource("books.xsd"));
+    }
 }
