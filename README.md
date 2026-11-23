@@ -19,10 +19,10 @@ Implementujte SOAP webovou službu pro správu knih a jejich autorů v systému.
 ### Požadavky:
 * Implementujte SOAP webovou službu v jazyce Java.
 * Pro tvorbu SOAP webových služeb využijte framework Spring boot.
-* Pro ukládání knih a autorů v systému použijte technologii JDBC a relační databázi MySQL. Můžete využít například následující službu, která poskytuje free hosting MySQL databáze: https://aiven.io/ 
+* Pro ukládání knih a autorů v systému použijte databázi (databáze musí být přístupná během testů v repozitáři).
 * Implementujte zpracování pro všechny níže zmíněné SOAP requesty. Všechny požadavky budou zasílány na tento endpoint `http://localhost:8080/ws`.
 * U požadavků, které do databáze vkládají data, musí být jejich parametry validované. V případě jména/příjmení je nutné zajistit, aby se skládalo pouze z jednoho slova. U všech string parametru zároveň platí, že musí vždy obsahovat nějakou hodnotu.
-* SOAP requesty a respons definujte v xml souboru `library.xsd`, který se nachází ve složce `src/main/resources`.
+* SOAP requesty a respons definujte v xml souboru `books.xsd`, který se nachází ve složce `src/main/resources`.
 
 ### Seznam SOAP požadavků pro tuto aplikaci
 
