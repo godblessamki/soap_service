@@ -16,6 +16,9 @@
 
 Implementujte SOAP webovou službu pro správu knih a jejich autorů v systému. Webová služba by měla umožňovat základní práci s knihami a autory. To zahrnuje vytvoření, aktualizaci, mazání a také získávání informací. Aplikace bude data ukládat do relační databáze MySQL. Tato aplikace bude spuštěna na portu **8080** a bude využívat http připojení.
 
+> [!WARNING]
+> Neupravujte soubory ve složce [request](./request). Soubory jsou používány za účelem automatizovaného testování.
+
 ### Požadavky:
 * Implementujte SOAP webovou službu v jazyce Java.
 * Pro tvorbu SOAP webových služeb využijte framework Spring boot.
