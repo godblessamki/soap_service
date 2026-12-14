@@ -6,4 +6,6 @@ import utb.fai.soapservice.Model.BookPersistent;
 
 public interface BookRepository extends JpaRepository<BookPersistent, Long> {
 
+    void deleteByAuthorId(Long authorId);
+
 }

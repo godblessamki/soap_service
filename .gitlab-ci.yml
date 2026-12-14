@@ -1,5 +1,14 @@
 image: gradle:jdk17
 
+services:
+  - name: mysql:8
+    alias: mysql
+
+variables:
+  MYSQL_ROOT_PASSWORD: root
+  MYSQL_DATABASE: library
+  DB_HOST: mysql
+
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"
   - export GRADLE_USER_HOME

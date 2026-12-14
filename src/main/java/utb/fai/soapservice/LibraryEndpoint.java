@@ -11,14 +11,20 @@ import utb.fai.soapservice.Model.BookPersistent;
 
 import com.example.book_web_service.Author;
 import com.example.book_web_service.Book;
-
+import com.example.book_web_service.CreateAuthorRequest;
+import com.example.book_web_service.CreateAuthorResponse;
+import com.example.book_web_service.CreateBookRequest;
+import com.example.book_web_service.CreateBookResponse;
+import com.example.book_web_service.DeleteAuthorRequest;
+import com.example.book_web_service.DeleteAuthorResponse;
+import com.example.book_web_service.DeleteBookRequest;
+import com.example.book_web_service.DeleteBookResponse;
+import com.example.book_web_service.GetAuthorRequest;
+import com.example.book_web_service.GetAuthorResponse;
 import com.example.book_web_service.GetBookRequest;
 import com.example.book_web_service.GetBookResponse;
-
-// nutne nejdrive nadefinovat CreateBookRequest a Reponse v books.xsd aby se tridy vygenerovali a import byl funkci
-//import com.example.book_web_service.CreateBookRequest;
-//import com.example.book_web_service.CreateBookResponse;
-
+import com.example.book_web_service.UpdateBookRequest;
+import com.example.book_web_service.UpdateBookResponse;
 
 @Endpoint
 public class LibraryEndpoint {
@@ -30,17 +36,86 @@ public class LibraryEndpoint {
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "getBookRequest")
     @ResponsePayload
     public GetBookResponse getBook(@RequestPayload GetBookRequest request) {
-        // TODO: implement getBook
-        return null;
+        GetBookResponse response = new GetBookResponse();
+        response.setBook(toXml(libraryService.getBook(request.getBookId())));
+        return response;
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "createBookRequest")
     @ResponsePayload
     public CreateBookResponse createBook(@RequestPayload CreateBookRequest request) {
-        // TODO: implement createBook
-        return null;
+        Book book = require(request.getBook(), "book");
+        CreateBookResponse response = new CreateBookResponse();
+        response.setBook(toXml(libraryService.createBook(book.getTitle(), book.getAuthorID())));
+        return response;
     }
 
-    // TODO: define this requests updateBookRequest, deleteBookRequest, getAuthorRequest, createAuthorRequest, deleteAuthorRequest
+    @PayloadRoot(namespace = NAMESPACE_URI, localPart = "updateBookRequest")
+    @ResponsePayload
+    public UpdateBookResponse updateBook(@RequestPayload UpdateBookRequest request) {
+        Book book = require(request.getBook(), "book");
+        UpdateBookResponse response = new UpdateBookResponse();
+        response.setBook(toXml(
+                libraryService.updateBook(request.getBookId(), book.getTitle(), book.getAuthorID())));
+        return response;
+    }
+
+    @PayloadRoot(namespace = NAMESPACE_URI, localPart = "deleteBookRequest")
+    @ResponsePayload
+    public DeleteBookResponse deleteBook(@RequestPayload DeleteBookRequest request) {
+        libraryService.deleteBook(request.getBookId());
+        DeleteBookResponse response = new DeleteBookResponse();
+        response.setMessage("Book deleted");
+        return response;
+    }
+
+    @PayloadRoot(namespace = NAMESPACE_URI, localPart = "getAuthorRequest")
+    @ResponsePayload
+    public GetAuthorResponse getAuthor(@RequestPayload GetAuthorRequest request) {
+        GetAuthorResponse response = new GetAuthorResponse();
+        response.setAuthor(toXml(libraryService.getAuthor(request.getAuthorId())));
+        return response;
+    }
+
+    @PayloadRoot(namespace = NAMESPACE_URI, localPart = "createAuthorRequest")
+    @ResponsePayload
+    public CreateAuthorResponse createAuthor(@RequestPayload CreateAuthorRequest request) {
+        Author author = require(request.getAuthor(), "author");
+        CreateAuthorResponse response = new CreateAuthorResponse();
+        response.setAuthor(toXml(libraryService.createAuthor(author.getName(), author.getSurname())));
+        return response;
+    }
+
+    @PayloadRoot(namespace = NAMESPACE_URI, localPart = "deleteAuthorRequest")
+    @ResponsePayload
+    public DeleteAuthorResponse deleteAuthor(@RequestPayload DeleteAuthorRequest request) {
+        libraryService.deleteAuthor(request.getAuthorId());
+        DeleteAuthorResponse response = new DeleteAuthorResponse();
+        response.setMessage("Author deleted");
+        return response;
+    }
+
+    private static <T> T require(T value, String field) {
+        if (value == null) {
+            throw new ServiceFaultException(field + " is missing");
+        }
+        return value;
+    }
+
+    private static Author toXml(AuthorPersistent author) {
+        Author xml = new Author();
+        xml.setId(author.getId());
+        xml.setName(author.getName());
+        xml.setSurname(author.getSurname());
+        return xml;
+    }
+
+    private static Book toXml(BookPersistent book) {
+        Book xml = new Book();
+        xml.setId(book.getId());
+        xml.setTitle(book.getTitle());
+        xml.setAuthorID(book.getAuthor().getId());
+        return xml;
+    }
 
 }
